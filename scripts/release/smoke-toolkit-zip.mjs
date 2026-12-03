@@ -47,7 +47,7 @@ try {
   page.on('response', response => { if (response.status() >= 400) errors.push(response.url()); });
   await page.goto(pathToFileURL(consumer).href, { waitUntil: 'networkidle' });
   const display = await page.locator('.ofh-button').evaluate(element => getComputedStyle(element).display);
-  assert.equal(display, 'inline-block', 'Compiled button styling did not load');
+  assert.equal(display, 'inline-flex', 'Compiled button styling did not load');
   const radius = await page.locator('.ofh-button').evaluate(element => getComputedStyle(element).borderRadius);
   assert.equal(radius, '8px', 'Compiled button token styling did not load');
   await page.locator('#card-body').click();
