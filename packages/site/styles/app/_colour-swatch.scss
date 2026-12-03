@@ -27,6 +27,11 @@
   gap: $ofh-size-8;
 }
 
+.app-colour-list__hex .app-colour-list__token + .app-colour-list__token,
+.app-colour-list__source div + div {
+  margin-top: $ofh-size-8;
+}
+
 .app-colour-list__token-cell,
 .app-colour-list__source,
 .app-colour-list__hex {
