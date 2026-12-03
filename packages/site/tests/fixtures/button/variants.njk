@@ -1,0 +1,9 @@
+{% from 'button/macro.njk' import button %}
+{{ button({ text: 'Continue', attributes: { id: 'plain' } }) }}
+{{ button({ text: 'Search', iconName: 'Search', type: 'button', attributes: { id: 'with-icon' } }) }}
+{{ button({ text: 'Empty icon', iconName: '', attributes: { id: 'empty-icon' } }) }}
+{{ button({ html: 'Save <strong>and</strong> continue', iconName: 'ArrowCircleRightColour', type: 'submit', attributes: { id: 'mixed-label' } }) }}
+{{ button({ text: 'Remove', iconName: 'Close', classes: 'ofh-button--destructive', type: 'reset', disabled: true, attributes: { id: 'destructive' } }) }}
+{{ button({ text: 'More information', href: '/next', iconName: 'InfoOutline', classes: 'ofh-button--destructive', attributes: { id: 'link', target: '_blank', rel: 'external' } }) }}
+{{ button({ text: 'Send', element: 'input', iconName: 'Search', attributes: { id: 'input' } }) }}
+{{ button({ text: 'Unavailable', element: 'input', disabled: true, attributes: { id: 'disabled-input' } }) }}

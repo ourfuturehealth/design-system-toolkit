@@ -3,7 +3,7 @@
 {% set subSection = "Components" %}
 {% set pageDescription = "Use the Button component to help users carry out an action on a page, such as starting an application or saving their progress." %}
 {% set theme = "Form elements" %}
-{% set dateUpdated = "March 2026" %}
+{% set dateUpdated = "December 2026" %}
 {% set backlog_issue_id = "7" %}
 
 {% extends "app-layout.njk" %}
@@ -15,11 +15,14 @@
 {% block bodyContent %}
   <p>Use the contained button for the main action on a page, and choose outlined, ghost or text variants for lower-emphasis actions.</p>
   <p>Use <code>href</code> when the control takes a user to another page or location. Keep it as a real button when it submits a form or triggers an action on the current page, and set <code>type</code> explicitly for form buttons so the behaviour is clear.</p>
-  <p>Use the inverted variants only on dark backgrounds.</p>
+  <p>Use the destructive variant for an action that removes or permanently changes something. Use the inverted variants only on dark backgrounds.</p>
+  <p>Pass <code>iconName</code> to place a decorative toolkit icon after the label on a button or link. The visible label remains the accessible name. You can use any available toolkit icon; the responsive size is 24px through tablet and 32px from desktop.</p>
+  <p>The Nunjucks <code>input</code> form keeps its native element and cannot contain an icon. Use a <code>button</code> element when the action needs an icon. Text-only buttons, icon buttons and inputs share a 44px minimum height through tablet and 68px from desktop; longer labels can make button and link elements taller.</p>
 
-  <p>The Button component has 6 variants.</p>
+  <p>The Button component has 7 variants.</p>
   <ul>
     <li><a href="#contained-button">Contained</a></li>
+    <li><a href="#destructive-button">Destructive</a></li>
     <li><a href="#outlined-button">Outlined</a></li>
     <li><a href="#ghost-button">Ghost</a></li>
     <li><a href="#ghost-inverted-button">Ghost inverted</a></li>
@@ -33,6 +36,30 @@
     item: "buttons",
     itemTitle: "button",
     type: "default"
+  }) }}
+
+  <h2 id="destructive-button">Destructive button</h2>
+  {{ designExample({
+    group: "components",
+    item: "buttons",
+    itemTitle: "button",
+    type: "destructive"
+  }) }}
+
+  <h2 id="button-with-icon">Button with trailing icon</h2>
+  {{ designExample({
+    group: "components",
+    item: "buttons",
+    itemTitle: "button",
+    type: "with-icon"
+  }) }}
+
+  <h2 id="input-button">Native input button</h2>
+  {{ designExample({
+    group: "components",
+    item: "buttons",
+    itemTitle: "button",
+    type: "input"
   }) }}
 
   <h2 id="outlined-button">Outlined button</h2>
@@ -73,6 +100,7 @@
     group: "components",
     item: "buttons",
     itemTitle: "button",
-    type: "text-inverted"
+    type: "text-inverted",
+    bgColour: "medium-blue"
   }) }}
 {% endblock %}

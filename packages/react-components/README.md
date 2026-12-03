@@ -270,11 +270,19 @@ Choose one theme stylesheet import per application:
 
 ### Button
 
-A flexible button component with multiple variants.
+A flexible button component with visual variants and an optional decorative trailing icon. It renders a native button unless `href` is provided, when it renders an anchor.
+
+```tsx
+<Button type="button" variant="destructive" iconName="Close">Remove item</Button>
+<Button href="/next" iconName="ArrowRight">Continue</Button>
+```
+
+`iconName` accepts any toolkit icon name and is omitted by default. The visible label remains the accessible name. Buttons and links with or without icons share a 44px minimum height through tablet and 68px from desktop; longer labels can grow.
 
 **Props:**
 
-- `variant`: 'contained' | 'outlined' | 'ghost' | 'ghost-inverted' | 'text' | 'text-inverted'
+- `variant`: 'contained' | 'destructive' | 'outlined' | 'ghost' | 'ghost-inverted' | 'text' | 'text-inverted'
+- `iconName`: optional toolkit icon name
 
 ### TextInput
 

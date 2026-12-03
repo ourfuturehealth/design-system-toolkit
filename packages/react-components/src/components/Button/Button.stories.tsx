@@ -1,9 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArgTypes, Description, Source, Stories, Title } from '@storybook/addon-docs/blocks';
+import iconManifest from '@ourfuturehealth/toolkit/assets/icons/manifest.json';
 import { Button, type ButtonProps } from './Button';
+
+const iconNameOptions = iconManifest.icons
+  .map(({ name }) => name)
+  .sort((left, right) => left.localeCompare(right));
 
 type ButtonVariant =
   | 'contained'
+  | 'destructive'
   | 'outlined'
   | 'ghost'
   | 'ghost-inverted'
@@ -16,6 +22,7 @@ type ButtonStoryArgs = {
   className?: string;
   disabled?: boolean;
   href?: string;
+  iconName?: string;
   onClick?: ButtonProps['onClick'];
   ref?: React.Ref<HTMLButtonElement | HTMLAnchorElement>;
   type?: 'button' | 'submit' | 'reset';
@@ -34,12 +41,18 @@ const renderButtonBuilderStory = ({
   children = 'Continue',
   disabled,
   href,
+  iconName,
   type,
   variant,
 }: ButtonStoryArgs) => {
   if (actionType === 'link') {
     return (
-      <Button href={href || '/your-next-step'} variant={variant}>
+      <Button
+        href={href || '/your-next-step'}
+        iconName={iconName}
+        onClick={(event: React.MouseEvent<HTMLAnchorElement>) => event.preventDefault()}
+        variant={variant}
+      >
         {children}
       </Button>
     );
@@ -48,6 +61,7 @@ const renderButtonBuilderStory = ({
   return (
     <Button
       disabled={disabled}
+      iconName={iconName}
       type={type}
       variant={variant}
     >
@@ -64,7 +78,7 @@ const meta: Meta<ButtonStoryArgs> = {
     docs: {
       description: {
         component:
-          'A flexible button component based on the OFH Design System with multiple variants and states. If `href` is provided, the component renders as an anchor instead of a button. The `variant` changes the visual prominence only, not the semantic element.',
+          'A flexible button component based on the OFH Design System with multiple variants and states. If `href` is provided, the component renders as an anchor instead of a button. The `variant` changes visual prominence only, not the semantic element. Use `destructive` for actions that remove or permanently change something. Optional `iconName` accepts any toolkit icon and places it after the visible label; omit it for a text-only Button.',
       },
       page: () => (
         <>
@@ -78,6 +92,11 @@ const meta: Meta<ButtonStoryArgs> = {
             <code>variant</code> when you need a different visual emphasis.
           </p>
           <p>
+            Add <code>iconName</code> for a decorative trailing icon. The label
+            stays the accessible name; no icon is shown by default. Buttons
+            with and without icons share the same minimum size.
+          </p>
+          <p>
             Add <code>href</code> when the action should navigate to another
             page. Leave <code>href</code> unset when the action should behave as
             a real button inside your app or form.
@@ -87,7 +106,7 @@ const meta: Meta<ButtonStoryArgs> = {
           <h2>Component props</h2>
           <ArgTypes
             of={Default}
-            include={['variant', 'children', 'href', 'type', 'disabled']}
+            include={['variant', 'iconName', 'children', 'href', 'type', 'disabled']}
           />
 
           <h2>Storybook builder helpers</h2>
@@ -109,6 +128,7 @@ const meta: Meta<ButtonStoryArgs> = {
       control: 'select',
       options: [
         'contained',
+        'destructive',
         'outlined',
         'ghost',
         'ghost-inverted',
@@ -117,6 +137,15 @@ const meta: Meta<ButtonStoryArgs> = {
       ],
       description:
         'Changes the visual style and prominence of the button. It does not change whether the component renders as a button or link.',
+      table: {
+        category: 'ButtonProps',
+      },
+    },
+    iconName: {
+      control: { type: 'select', labels: { '': 'No icon' } },
+      options: ['', ...iconNameOptions],
+      description:
+        'Optional trailing decorative icon from the toolkit icon manifest. Select No icon for a text-only button.',
       table: {
         category: 'ButtonProps',
       },
@@ -204,6 +233,7 @@ export const Builder: Story = {
     children: 'Continue',
     disabled: false,
     href: '/your-next-step',
+    iconName: '',
     type: 'button',
     variant: 'contained',
   },
@@ -239,12 +269,12 @@ export const Builder: Story = {
   },
   parameters: {
     controls: {
-      include: ['actionType', 'variant', 'children', 'href', 'type', 'disabled'],
+      include: ['actionType', 'variant', 'iconName', 'children', 'href', 'type', 'disabled'],
     },
     docs: {
       description: {
         story:
-          'Use the Builder story to try the button API interactively. It is the place to change the visible label, switch between link and button behaviour, and inspect the simple state controls.',
+          'Use the Builder story to try the button API interactively. Change the visible label, switch between button and link behaviour, and inspect the simple state controls. The link keeps its href but does not navigate away from Storybook when activated.',
       },
     },
   },
@@ -261,6 +291,33 @@ export const Contained: Story = {
       disable: true,
     },
   },
+};
+
+export const Destructive: Story = {
+  args: {
+    variant: 'destructive',
+    children: 'Remove item',
+    type: 'button',
+    iconName: 'Close',
+  },
+  parameters: {
+    controls: { disable: true },
+    docs: { description: { story: 'A destructive action with a decorative trailing icon.' } },
+  },
+};
+
+export const IconChoices: Story = {
+  parameters: {
+    controls: { disable: true },
+    docs: { description: { story: 'Any toolkit icon can follow the label; these examples include a multicolour icon whose own artwork colours remain intact.' } },
+  },
+  render: () => (
+    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+      <Button iconName="ArrowRight">Continue</Button>
+      <Button variant="outlined" iconName="InfoOutline">More information</Button>
+      <Button iconName="ArrowCircleRightColour">Explore</Button>
+    </div>
+  ),
 };
 
 export const Outlined: Story = {
@@ -349,6 +406,7 @@ export const AllVariants: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       <Button variant="contained">Contained</Button>
+      <Button variant="destructive">Destructive</Button>
       <Button variant="outlined">Outlined</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="ghost-inverted">Ghost Inverted</Button>
@@ -397,6 +455,9 @@ export const AllLinkVariants: Story = {
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       <Button variant="contained" href="#contained">
         Contained Link
+      </Button>
+      <Button variant="destructive" href="#destructive">
+        Destructive Link
       </Button>
       <Button variant="outlined" href="#outlined">
         Outlined Link

@@ -49,6 +49,12 @@
 			"description": "Navigation destination. When provided, the macro renders an anchor unless you explicitly override `element`."
 		},
 		{
+			"name": "iconName",
+			"type": "string",
+			"required": false,
+			"description": "Optional trailing decorative icon name from the toolkit icon set. Supported for button and anchor elements; ignored for input elements."
+		},
+		{
 			"name": "classes",
 			"type": "string",
 			"required": false,
