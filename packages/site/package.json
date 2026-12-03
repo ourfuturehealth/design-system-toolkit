@@ -18,8 +18,7 @@
     "lint": "pnpm run lint:html && pnpm run lint:css",
     "lint:html": "htmlhint dist/**/*.html",
     "lint:css": "stylelint -f verbose '**/*.scss'",
-    "lint:css:fix": "stylelint --fix -f verbose '**/*.scss'",
-    "test": "node --test scripts/*.test.js"
+    "lint:css:fix": "stylelint --fix -f verbose '**/*.scss'"
   },
   "dependencies": {
     "@ourfuturehealth/toolkit": "workspace:*"

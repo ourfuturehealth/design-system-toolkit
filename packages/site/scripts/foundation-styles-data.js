@@ -9,7 +9,6 @@ const files = {
   tokensCore: path.join(settingsDirectory, '_tokens-core.scss'),
   tokensBreakpoint: path.join(settingsDirectory, '_tokens-breakpoint.scss'),
   tokensStatic: path.join(settingsDirectory, '_tokens-static.scss'),
-  tokensTheme: path.join(settingsDirectory, '_tokens-theme.scss'),
   breakpoints: path.join(settingsDirectory, '_breakpoints.scss'),
   mixins: path.join(toolsDirectory, '_mixins.scss'),
   grid: path.join(toolsDirectory, '_grid.scss'),
@@ -386,8 +385,8 @@ function parseExpression(value) {
   };
 }
 
-function parseVariablesContent(content) {
-  const cleanContent = stripBlockComments(content);
+function parseVariables(filepath) {
+  const cleanContent = stripBlockComments(readFile(filepath));
   const statements = splitStatements(cleanContent);
   const variables = {};
 
@@ -402,10 +401,6 @@ function parseVariablesContent(content) {
   });
 
   return variables;
-}
-
-function parseVariables(filepath) {
-  return parseVariablesContent(readFile(filepath));
 }
 
 function resolveExpression(expression, registry, seen = new Set()) {
@@ -749,73 +744,39 @@ function colourTokens(filepath) {
   return Object.keys(parseVariables(filepath)).filter((token) => token.startsWith('$ofh-color-'));
 }
 
-function colourGroupTitle(token, collection) {
-  const parts = token.slice('$ofh-color-'.length).split('-');
-  if (collection === 'core') {
-    if (parts[0] === 'brand' && parts[1] === 'blue') {
-      return `Brand blue ${parts[2]}`;
-    }
-    if (parts[0] === 'brand' && parts[1] === 'green') {
-      return `Brand green ${parts[2]}`;
-    }
-    if (parts[0] === 'brand') {
-      return `Brand ${parts[1]}`;
-    }
-    return parts[0] === 'feedback' ? `Feedback ${parts[1]}` : parts[0][0].toUpperCase() + parts[0].slice(1);
-  }
-  if (parts[0] === 'data') {
-    return 'Data visualisation';
-  }
-  const context = ['brand', 'feedback', 'button', 'link', 'breadcrumb', 'quote', 'input', 'card', 'header', 'accent'].includes(parts[1])
-    ? parts[1]
-    : 'general';
-  return `${parts[0][0].toUpperCase()}${parts[0].slice(1)} — ${context}`;
+function colourGroupTitle(token) {
+  const namespace = token.slice('$ofh-color-'.length).split('-')[0];
+  return namespace[0].toUpperCase() + namespace.slice(1);
 }
 
-function groupColourRows(tokens, registry, collection, themeRegistries) {
+function groupColourRows(tokens, registry) {
   const groups = new Map();
   tokens.forEach((token) => {
-    const title = colourGroupTitle(token, collection);
+    const title = colourGroupTitle(token);
     if (!groups.has(title)) {
       groups.set(title, []);
     }
-    const registries = themeRegistries ? Object.entries(themeRegistries) : [[null, registry]];
-    const variants = registries.map(([mode, colourRegistry]) => {
-      const hex = toDisplayHex(getTokenValue(token, colourRegistry));
-      return {
-        mode,
-        sourceToken: directSourceToken(token, colourRegistry),
-        hex,
-        useBorder: needsSwatchBorder(hex),
-      };
-    });
+    const hex = toDisplayHex(getTokenValue(token, registry));
+    const variants = [{
+      mode: null,
+      sourceToken: directSourceToken(token, registry),
+      hex,
+      useBorder: needsSwatchBorder(hex),
+    }];
     groups.get(title).push({ token, variants });
   });
-  return Array.from(groups, ([title, items]) => ({ title, items }));
-}
-
-function buildThemeRegistries(registry) {
-  const themeSource = readFile(files.tokensTheme);
-  const branches = themeSource.match(/@if \$ofh-theme-mode == participant \{([\s\S]*?)\} @else if \$ofh-theme-mode == research \{([\s\S]*?)\} @else \{/u);
-  if (!branches) {
-    throw new Error('Cannot read Participant and Research colour theme branches');
-  }
-  return {
-    Participant: { ...registry, ...parseVariablesContent(branches[1]) },
-    Research: { ...registry, ...parseVariablesContent(branches[2]) },
-  };
+  return Array.from(groups, ([title, items]) => ({
+    title,
+    items: items.sort((first, second) => first.token.localeCompare(second.token)),
+  })).sort((first, second) => first.title.localeCompare(second.title));
 }
 
 function buildColourData(registry) {
   const staticTokens = colourTokens(files.tokensStatic);
-  const themeRegistries = buildThemeRegistries(registry);
-  const themeTokens = Object.keys(themeRegistries.Participant)
-    .filter((token) => token.startsWith('$ofh-color-') && !registry[token]);
   return {
-    semanticGroups: groupColourRows(staticTokens.filter((token) => token !== legacyColourToken), registry, 'static'),
-    themeGroups: groupColourRows(themeTokens, registry, 'theme', themeRegistries),
-    paletteGroups: groupColourRows(colourTokens(files.tokensCore), registry, 'core'),
-    legacyGroups: groupColourRows([legacyColourToken], registry, 'static'),
+    semanticGroups: groupColourRows(staticTokens.filter((token) => token !== legacyColourToken), registry),
+    paletteGroups: groupColourRows(colourTokens(files.tokensCore), registry),
+    legacyGroups: groupColourRows([legacyColourToken], registry),
   };
 }
 

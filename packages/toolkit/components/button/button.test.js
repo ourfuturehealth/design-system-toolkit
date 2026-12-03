@@ -28,7 +28,7 @@ test('button and anchor render one decorative trailing shared icon when requeste
   expect(document.querySelector('#mixed-label').querySelectorAll('.ofh-button__label')).toHaveLength(1);
 });
 
-test('destructive styling preserves native types, disabled state, link and input semantics', () => {
+test('destructive variant preserves native button, link and input semantics', () => {
   const destructive = document.querySelector('#destructive');
   expect(destructive.tagName).toBe('BUTTON');
   expect(destructive.classList.contains('ofh-button--destructive')).toBe(true);

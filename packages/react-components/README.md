@@ -277,7 +277,7 @@ A flexible button component with visual variants and an optional decorative trai
 <Button href="/next" iconName="ArrowRight">Continue</Button>
 ```
 
-`iconName` accepts any toolkit icon name and is omitted by default. The visible label remains the accessible name. Buttons and links with or without icons share a 44px minimum height through tablet and 68px from desktop; longer labels can grow.
+`iconName` accepts any toolkit icon name and is omitted by default. The visible label remains the accessible name.
 
 **Props:**
 

@@ -37,9 +37,9 @@ Or can be used with a link element.
 
 ---
 
-### Destructive button and trailing icon
+### Destructive button
 
-Use `ofh-button--destructive` for a destructive action. The class changes presentation; keep the native `type` appropriate to the form action. Pass `iconName` for a decorative icon after the visible label on a button or link. It accepts any toolkit icon name, for example `ArrowRight` or `InfoOutline`.
+Use `ofh-button--destructive` for a destructive action. The class changes presentation; keep the native `type` appropriate to the form action.
 
 ```njk
 {% from 'components/button/macro.njk' import button %}
@@ -47,12 +47,26 @@ Use `ofh-button--destructive` for a destructive action. The class changes presen
 {{ button({
   "text": "Remove item",
   "classes": "ofh-button--destructive",
-  "iconName": "Close",
   "type": "button"
 }) }}
 ```
 
-The icon uses the shared responsive 32 size: 24px through tablet, 32px from desktop. Buttons and links keep their label as the accessible name. The `input` element remains icon-free; use a `button` element if you need an icon. Single-line button, link and input controls share a 44px minimum height through tablet and 68px from desktop. Long labels can increase button and link height.
+---
+
+### Button with a trailing icon
+
+Pass `iconName` for a decorative icon after the visible label on a button or link. It accepts any toolkit icon name, for example `ArrowRight` or `InfoOutline`.
+
+```njk
+{% from 'components/button/macro.njk' import button %}
+
+{{ button({
+  "text": "Continue",
+  "iconName": "ArrowRight"
+}) }}
+```
+
+Buttons and links keep their label as the accessible name. The `input` element remains icon-free; use a `button` element if you need an icon.
 
 ---
 

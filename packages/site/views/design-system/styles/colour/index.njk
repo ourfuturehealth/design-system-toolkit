@@ -31,7 +31,6 @@
       <ul class="app-side-nav__list app-side-nav__list--nested">
         <li class="app-side-nav__item"><a class="app-side-nav__link" href="#using-colour">Using colour</a></li>
         <li class="app-side-nav__item"><a class="app-side-nav__link" href="#main-colours">Main colours</a></li>
-        <li class="app-side-nav__item"><a class="app-side-nav__link" href="#theme-colours">Theme colours</a></li>
         <li class="app-side-nav__item"><a class="app-side-nav__link" href="#core-colours">Core colours</a></li>
         <li class="app-side-nav__item"><a class="app-side-nav__link" href="#legacy-colours">Legacy aliases</a></li>
         <li class="app-side-nav__item"><a class="app-side-nav__link" href="#accessibility">Accessibility</a></li>
@@ -72,12 +71,6 @@
   <p>Only use semantic variables in the context they are designed for. The direct source column shows the Sass alias, which may point to another semantic token. Core palette rows show the literal hex. Use the semantic name in your product code.</p>
 
   {% for group in foundationStyles.colour.semanticGroups %}
-    {% include "design-system/styles/_partials/colour-group.njk" %}
-  {% endfor %}
-
-  <h2 id="theme-colours">Theme colours</h2>
-  <p>Participant and Research are the supported runtime themes. The Figma Example mode demonstrates variable use in design only. Each theme value below shows its direct source and resolved colour.</p>
-  {% for group in foundationStyles.colour.themeGroups %}
     {% include "design-system/styles/_partials/colour-group.njk" %}
   {% endfor %}
 
