@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArgTypes, Description, Source, Stories, Title } from '@storybook/addon-docs/blocks';
-import type React from 'react';
 import heroVolunteerGuideImageUrl from '../../../../site/assets/examples/hero/edinburgh-stock-image-01.jpg?url';
 import heroClinicImageUrl from '../../../../site/assets/examples/hero/mancity-curry-mile-clinic.jpg?url';
 import heroShirleyImageUrl from '../../../../site/assets/examples/hero/ofh-shirley-8613.jpg?url';
@@ -150,23 +149,6 @@ const disabledControls = {
   },
 };
 
-const StoryInteractionBoundary = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
-  const preventNavigation = (event: React.MouseEvent<HTMLDivElement>) => {
-    const target = event.target as HTMLElement | null;
-    const anchor = target?.closest('a');
-
-    if (anchor) {
-      event.preventDefault();
-    }
-  };
-
-  return <div onClickCapture={preventNavigation}>{children}</div>;
-};
-
 const renderHeroStory = ({
   showImage = true,
   showTilePattern,
@@ -198,13 +180,6 @@ const renderHeroStory = ({
 const meta: Meta<HeroStoryArgs> = {
   title: 'Components/Hero',
   component: Hero,
-  decorators: [
-    (Story) => (
-      <StoryInteractionBoundary>
-        <Story />
-      </StoryInteractionBoundary>
-    ),
-  ],
   parameters: {
     layout: 'fullscreen',
     docs: {

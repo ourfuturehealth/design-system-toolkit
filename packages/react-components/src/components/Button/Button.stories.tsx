@@ -50,7 +50,6 @@ const renderButtonBuilderStory = ({
       <Button
         href={href || '/your-next-step'}
         iconName={iconName}
-        onClick={(event: React.MouseEvent<HTMLAnchorElement>) => event.preventDefault()}
         variant={variant}
       >
         {children}
@@ -274,7 +273,7 @@ export const Builder: Story = {
     docs: {
       description: {
         story:
-          'Use the Builder story to try the button API interactively. Change the visible label, switch between button and link behaviour, and inspect the simple state controls. The link keeps its href but does not navigate away from Storybook when activated.',
+          'Use the Builder story to try the button API interactively. Change the visible label, switch between button and link behaviour, and inspect the simple state controls.',
       },
     },
   },

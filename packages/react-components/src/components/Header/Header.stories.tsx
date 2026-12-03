@@ -262,27 +262,6 @@ const baseArgs: HeaderProps = {
   navigation,
 };
 
-const StoryInteractionBoundary = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
-  const preventNavigation = (event: React.MouseEvent<HTMLDivElement>) => {
-    const target = event.target as HTMLElement | null;
-    const anchor = target?.closest('a');
-
-    if (anchor) {
-      event.preventDefault();
-    }
-  };
-
-  return (
-    <div onClickCapture={preventNavigation} onSubmitCapture={(event) => event.preventDefault()}>
-      {children}
-    </div>
-  );
-};
-
 const BuilderPreview = ({
   accountState = 'sign-in',
   builderNhsLogo = 'england',
@@ -390,13 +369,6 @@ const OpenMobileMenuPreview = ({
 const meta: Meta<HeaderStoryArgs> = {
   title: 'Components/Header',
   component: Header,
-  decorators: [
-    (Story) => (
-      <StoryInteractionBoundary>
-        <Story />
-      </StoryInteractionBoundary>
-    ),
-  ],
   parameters: {
     layout: 'fullscreen',
     docs: {
