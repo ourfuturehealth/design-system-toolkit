@@ -14,6 +14,8 @@ when updating dependencies, even when no migration is required.
 
 | Version | Date | Breaking Changes | Consumer action | Migration Complexity |
 | ------- | ---- | ---------------- | --------------- | -------------------- |
+| [v4.30.0](#release-toolkit-v4-30-0) | 2026-12-04 | See migration notes | Action required | Follow migration steps. |
+| [React v0.30.0](#release-react-v0-30-0) | 2026-12-04 | See migration notes | Action required | Follow migration steps. |
 | [v4.29.1](#release-toolkit-v4-29-1) | 2026-11-27 | No breaking changes | No consumer action required | No migration required. |
 | [React v0.29.1](#release-react-v0-29-1) | 2026-11-27 | No breaking changes | No consumer action required | No migration required. |
 | [v4.29.0](#release-toolkit-v4-29-0) | 2026-11-25 | See migration notes | Action required | Follow migration steps. |
@@ -59,6 +61,21 @@ when updating dependencies, even when no migration is required.
 | [v4.3.0 / React v0.2.0](#upgrading-to-v430--react-v020) | March 2026 | Button variant naming | Action required | 🟡 Medium - find/replace required |
 | [v4.1.0](#upgrading-to-v410) | February 2026 | Spacing scale indices | Action required | 🟡 Medium - index updates required |
 | [v4.0.0](#upgrading-to-v400-monorepo-restructure) | 2025 | Monorepo restructure | Action required | 🔴 High - installation and paths change |
+
+<a id="release-toolkit-v4-30-0"></a>
+## Upgrading to toolkit-v4.30.0
+
+Action required.
+
+`$ofh-color-background-brand` now resolves to navy `#011D4B` instead of royal blue `#084571`; check contrast and visual treatment where it is used in both Participant and Research themes. The Button's desktop minimum height increases from 64px to 68px for text-only controls and native inputs, so check surrounding layouts in both themes. Button and anchor controls can now use optional `iconName`, and the `destructive` variant is available. Existing API names remain available, including the legacy `$ofh-color-border-primary-inverted` alias.
+
+<a id="release-react-v0-30-0"></a>
+## Upgrading to react-v0.30.0
+
+Action required.
+
+`$ofh-color-background-brand` now resolves to navy `#011D4B` instead of royal blue `#084571`; check contrast and visual treatment where it is used in both Participant and Research themes. The Button's desktop minimum height increases from 64px to 68px for text-only controls and native inputs, so check surrounding layouts in both themes. Button and anchor controls can now use optional `iconName`, and the `destructive` variant is available. Existing API names remain available, including the legacy `$ofh-color-border-primary-inverted` alias.
+
 
 <a id="release-toolkit-v4-29-1"></a>
 ## Upgrading to toolkit-v4.29.1
