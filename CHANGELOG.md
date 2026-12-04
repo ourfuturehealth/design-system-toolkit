@@ -10,6 +10,20 @@ React `0.25.0` was an unreleased manifest version merged in PR #279. It has no
 published tag or release; ProgressIndicator shipped in the defective `0.26.0`
 release recorded below.
 
+### 2026-12-04
+
+#### @ourfuturehealth/toolkit 4.30.0 (`toolkit-v4.30.0`)
+
+##### Changes
+
+- Add destructive Buttons and optional trailing toolkit icons in both packages, align responsive Button sizing, add semantic colour aliases, and correct the brand background colour.
+
+#### @ourfuturehealth/react-components 0.30.0 (`react-v0.30.0`)
+
+##### Changes
+
+- Add destructive Buttons and optional trailing toolkit icons in both packages, align responsive Button sizing, add semantic colour aliases, and correct the brand background colour.
+
 ### 2026-11-27
 
 #### @ourfuturehealth/toolkit 4.29.1 (`toolkit-v4.29.1`)
