@@ -105,229 +105,6 @@ const typographyRows = [
   },
 ];
 
-const semanticColourGroups = [
-  {
-    title: 'Text',
-    items: [
-      '$ofh-color-foreground-primary',
-      '$ofh-color-foreground-secondary',
-      '$ofh-color-foreground-brand-blue-navy',
-      '$ofh-color-foreground-primary-inverted',
-    ],
-  },
-  {
-    title: 'Links',
-    items: [
-      '$ofh-color-foreground-link-default',
-      '$ofh-color-foreground-link-hover',
-      '$ofh-color-foreground-link-visited',
-      '$ofh-color-foreground-link-active',
-    ],
-  },
-  {
-    title: 'Breadcrumb navigation links',
-    items: [
-      '$ofh-color-foreground-breadcrumb-default',
-      '$ofh-color-foreground-breadcrumb-hover',
-      '$ofh-color-foreground-breadcrumb-visited',
-      '$ofh-color-foreground-breadcrumb-active',
-    ],
-  },
-  {
-    title: 'Focus state',
-    items: [
-      '$ofh-color-border-feedback-focus',
-      '$ofh-color-border-feedback-focus-inverted',
-      '$ofh-color-foreground-brand-blue-navy',
-    ],
-  },
-  {
-    title: 'Button',
-    items: [
-      '$ofh-color-background-button-default',
-      '$ofh-color-background-button-hover',
-      '$ofh-color-background-button-active',
-      '$ofh-color-background-button-default-inverted',
-      '$ofh-color-background-button-hover-inverted',
-      '$ofh-color-background-button-active-inverted',
-    ],
-  },
-  {
-    title: 'Contextual colours',
-    items: [
-      '$ofh-color-feedback-error-2-main',
-      '$ofh-color-feedback-success-2-main',
-      '$ofh-color-feedback-warning-2-main',
-      '$ofh-color-feedback-info-2-main',
-    ],
-  },
-  {
-    title: 'Borders',
-    items: [
-      '$ofh-color-border-primary',
-      '$ofh-color-border-secondary',
-      '$ofh-color-border-brand',
-    ],
-  },
-  {
-    title: 'Input fields',
-    items: [
-      '$ofh-color-border-input-default',
-      '$ofh-color-border-input-active',
-      '$ofh-color-background-primary',
-    ],
-  },
-  {
-    title: 'Page background',
-    items: [
-      '$ofh-color-background-primary',
-      '$ofh-color-background-secondary',
-      '$ofh-color-background-secondary-blue',
-      '$ofh-color-background-secondary-yellow',
-      '$ofh-color-background-secondary-grey',
-    ],
-  },
-];
-
-const paletteColourGroups = [
-  {
-    title: 'Greyscale',
-    items: [
-      '$ofh-color-greyscale-black',
-      '$ofh-color-greyscale-1',
-      '$ofh-color-greyscale-2',
-      '$ofh-color-greyscale-3',
-      '$ofh-color-greyscale-4',
-      '$ofh-color-greyscale-5',
-      '$ofh-color-greyscale-6',
-      '$ofh-color-greyscale-7',
-      '$ofh-color-greyscale-white',
-    ],
-  },
-  {
-    title: 'Brand blue navy',
-    items: [
-      '$ofh-color-brand-blue-navy-1',
-      '$ofh-color-brand-blue-navy-2',
-      '$ofh-color-brand-blue-navy-3-main',
-      '$ofh-color-brand-blue-navy-4',
-      '$ofh-color-brand-blue-navy-5',
-      '$ofh-color-brand-blue-navy-6',
-    ],
-  },
-  {
-    title: 'Brand blue royal',
-    items: [
-      '$ofh-color-brand-blue-royal-1',
-      '$ofh-color-brand-blue-royal-2',
-      '$ofh-color-brand-blue-royal-3-main',
-      '$ofh-color-brand-blue-royal-4',
-      '$ofh-color-brand-blue-royal-5',
-      '$ofh-color-brand-blue-royal-6',
-    ],
-  },
-  {
-    title: 'Brand blue aqua',
-    items: [
-      '$ofh-color-brand-blue-aqua-1',
-      '$ofh-color-brand-blue-aqua-2',
-      '$ofh-color-brand-blue-aqua-3-main',
-      '$ofh-color-brand-blue-aqua-4',
-      '$ofh-color-brand-blue-aqua-5',
-      '$ofh-color-brand-blue-aqua-6',
-    ],
-  },
-  {
-    title: 'Brand green teal',
-    items: [
-      '$ofh-color-brand-green-teal-1',
-      '$ofh-color-brand-green-teal-2',
-      '$ofh-color-brand-green-teal-3-main',
-      '$ofh-color-brand-green-teal-4',
-      '$ofh-color-brand-green-teal-5',
-      '$ofh-color-brand-green-teal-6',
-    ],
-  },
-  {
-    title: 'Brand green lime',
-    items: [
-      '$ofh-color-brand-green-lime-1',
-      '$ofh-color-brand-green-lime-2',
-      '$ofh-color-brand-green-lime-3-main',
-      '$ofh-color-brand-green-lime-4',
-      '$ofh-color-brand-green-lime-5',
-      '$ofh-color-brand-green-lime-6',
-    ],
-  },
-  {
-    title: 'Brand yellow',
-    items: [
-      '$ofh-color-brand-yellow-1',
-      '$ofh-color-brand-yellow-2',
-      '$ofh-color-brand-yellow-3-main',
-      '$ofh-color-brand-yellow-4',
-      '$ofh-color-brand-yellow-5',
-      '$ofh-color-brand-yellow-6',
-    ],
-  },
-  {
-    title: 'Brand orange',
-    items: [
-      '$ofh-color-brand-orange-1',
-      '$ofh-color-brand-orange-2',
-      '$ofh-color-brand-orange-3-main',
-      '$ofh-color-brand-orange-4',
-      '$ofh-color-brand-orange-5',
-      '$ofh-color-brand-orange-6',
-    ],
-  },
-  {
-    title: 'Brand red',
-    items: [
-      '$ofh-color-brand-red-1',
-      '$ofh-color-brand-red-2',
-      '$ofh-color-brand-red-3-main',
-      '$ofh-color-brand-red-4',
-      '$ofh-color-brand-red-5',
-      '$ofh-color-brand-red-6',
-    ],
-  },
-  {
-    title: 'Feedback',
-    items: [
-      '$ofh-color-feedback-error-1',
-      '$ofh-color-feedback-error-2-main',
-      '$ofh-color-feedback-error-3',
-      '$ofh-color-feedback-error-4',
-      '$ofh-color-feedback-success-1',
-      '$ofh-color-feedback-success-2-main',
-      '$ofh-color-feedback-success-3',
-      '$ofh-color-feedback-success-4',
-      '$ofh-color-feedback-warning-1',
-      '$ofh-color-feedback-warning-2-main',
-      '$ofh-color-feedback-warning-3',
-      '$ofh-color-feedback-warning-4',
-      '$ofh-color-feedback-info-1',
-      '$ofh-color-feedback-info-2-main',
-      '$ofh-color-feedback-info-3',
-      '$ofh-color-feedback-info-4',
-      '$ofh-color-feedback-interactive-1',
-      '$ofh-color-feedback-interactive-2',
-      '$ofh-color-feedback-interactive-3-main',
-      '$ofh-color-feedback-interactive-4',
-      '$ofh-color-feedback-interactive-5',
-    ],
-  },
-  {
-    title: 'Neutral backgrounds',
-    items: [
-      '$ofh-color-backgrounds-grey',
-      '$ofh-color-backgrounds-blue',
-      '$ofh-color-backgrounds-yellow',
-    ],
-  },
-];
-
 const indexCards = [
   {
     title: 'Colour',
@@ -609,8 +386,8 @@ function parseExpression(value) {
 }
 
 function parseVariables(filepath) {
-  const content = stripBlockComments(readFile(filepath));
-  const statements = splitStatements(content);
+  const cleanContent = stripBlockComments(readFile(filepath));
+  const statements = splitStatements(cleanContent);
   const variables = {};
 
   statements.forEach((statement) => {
@@ -683,7 +460,7 @@ function directSourceToken(token, registry) {
     return entry.value;
   }
 
-  return token;
+  return entry.type === 'literal' ? toDisplayHex(entry.value) : token;
 }
 
 function getTokenValue(token, registry) {
@@ -961,27 +738,45 @@ function buildIconData(registry) {
   };
 }
 
-function buildColourGroups(groups, registry) {
-  return groups.map((group) => ({
-    title: group.title,
-    items: group.items.map((token) => {
-      const value = getTokenValue(token, registry);
-      const hex = toDisplayHex(value);
+const legacyColourToken = '$ofh-color-border-primary-inverted';
 
-      return {
-        token,
-        sourceToken: directSourceToken(token, registry),
-        hex,
-        useBorder: needsSwatchBorder(hex),
-      };
-    }),
-  }));
+function colourTokens(filepath) {
+  return Object.keys(parseVariables(filepath)).filter((token) => token.startsWith('$ofh-color-'));
+}
+
+function colourGroupTitle(token) {
+  const namespace = token.slice('$ofh-color-'.length).split('-')[0];
+  return namespace[0].toUpperCase() + namespace.slice(1);
+}
+
+function groupColourRows(tokens, registry) {
+  const groups = new Map();
+  tokens.forEach((token) => {
+    const title = colourGroupTitle(token);
+    if (!groups.has(title)) {
+      groups.set(title, []);
+    }
+    const hex = toDisplayHex(getTokenValue(token, registry));
+    const variants = [{
+      mode: null,
+      sourceToken: directSourceToken(token, registry),
+      hex,
+      useBorder: needsSwatchBorder(hex),
+    }];
+    groups.get(title).push({ token, variants });
+  });
+  return Array.from(groups, ([title, items]) => ({
+    title,
+    items: items.sort((first, second) => first.token.localeCompare(second.token)),
+  })).sort((first, second) => first.title.localeCompare(second.title));
 }
 
 function buildColourData(registry) {
+  const staticTokens = colourTokens(files.tokensStatic);
   return {
-    semanticGroups: buildColourGroups(semanticColourGroups, registry),
-    paletteGroups: buildColourGroups(paletteColourGroups, registry),
+    semanticGroups: groupColourRows(staticTokens.filter((token) => token !== legacyColourToken), registry),
+    paletteGroups: groupColourRows(colourTokens(files.tokensCore), registry),
+    legacyGroups: groupColourRows([legacyColourToken], registry),
   };
 }
 

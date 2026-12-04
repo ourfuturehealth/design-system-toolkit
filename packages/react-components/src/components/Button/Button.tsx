@@ -1,5 +1,6 @@
 import React from 'react';
 import { mergeRelTokens } from '../../internal/mergeRelTokens';
+import { Icon } from '../Icon';
 import styles from './Button.module.scss';
 
 // Base props shared between button and anchor variants
@@ -9,6 +10,7 @@ interface BaseButtonProps {
    */
   variant?:
     | 'contained'
+    | 'destructive'
     | 'outlined'
     | 'ghost'
     | 'ghost-inverted'
@@ -18,6 +20,8 @@ interface BaseButtonProps {
    * Button content
    */
   children: React.ReactNode;
+  /** Decorative trailing icon from the toolkit icon set. */
+  iconName?: string;
 }
 
 // Button element props
@@ -52,6 +56,7 @@ export const Button = ({
   variant = 'contained',
   className = '',
   children,
+  iconName,
   ref,
   ...props
 }: ButtonProps) => {
@@ -78,7 +83,8 @@ export const Button = ({
         className={buttonClasses}
         {...safeAnchorProps}
       >
-        {children}
+        <span className="ofh-button__label">{children}</span>
+        {iconName ? <Icon name={iconName} responsiveSize={32} className="ofh-button__icon" /> : null}
       </a>
     );
   }
@@ -90,7 +96,8 @@ export const Button = ({
       className={buttonClasses}
       {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}
     >
-      {children}
+      <span className="ofh-button__label">{children}</span>
+      {iconName ? <Icon name={iconName} responsiveSize={32} className="ofh-button__icon" /> : null}
     </button>
   );
 };

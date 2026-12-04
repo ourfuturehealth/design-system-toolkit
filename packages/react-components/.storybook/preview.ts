@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Preview } from '@storybook/react-vite';
 import { namespaceStoryArgs } from './namespaceStoryArgs';
+import { StoryNavigationBoundary } from './storyNavigation';
 
 import participantThemeCss from './themes/participant.scss?inline';
 import researchThemeCss from './themes/research.scss?inline';
@@ -135,7 +136,11 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
-      return React.createElement(StorybookThemeDecorator, { Story, context });
+      return React.createElement(
+        StoryNavigationBoundary,
+        null,
+        React.createElement(StorybookThemeDecorator, { Story, context }),
+      );
     },
   ],
   parameters: {

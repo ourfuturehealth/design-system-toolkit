@@ -9,8 +9,10 @@ a.ofh-button {
   @include ofh-responsive-margin(24, 'bottom');
   @include ofh-responsive-padding(16, 'vertical');
   @include ofh-responsive-padding(24, 'horizontal');
+  @include ofh-responsive-gap-x(12);
   @include ofh-typography-responsive('heading-xs');
 
+  align-items: center;
   -webkit-appearance: none;
   background-color: $ofh-color-background-button-default-inverted;
   border: $ofh-stroke-weight-2 solid transparent;
@@ -18,9 +20,11 @@ a.ofh-button {
   box-shadow: none;
   color: $ofh-color-background-button-default-inverted;
   cursor: pointer;
-  display: inline-block;
+  display: inline-flex;
   font-weight: $ofh-typography-weight-semibold;
+  justify-content: center;
   margin-top: 0;
+  min-height: $ofh-size-24 + ($ofh-size-8 * 2) + ($ofh-stroke-weight-2 * 2);
   position: relative;
   text-align: center;
   text-decoration: underline;
@@ -28,6 +32,10 @@ a.ofh-button {
   text-underline-offset: 1px;
   vertical-align: top;
   width: auto;
+
+  @include govuk-media-query($from: desktop) {
+    min-height: $ofh-size-32 + ($ofh-size-16 * 2) + ($ofh-stroke-weight-2 * 2);
+  }
 
   &:visited,
   &:active,
@@ -40,6 +48,10 @@ a.ofh-button {
     border: 0;
     padding: 0;
   }
+}
+
+.ofh-button__label {
+  min-width: 0;
 }
 
 // Button variations
@@ -60,6 +72,27 @@ a.ofh-button.ofh-button--contained {
 
   &:active {
     background-color: $ofh-color-background-button-active;
+    outline: none;
+  }
+}
+
+.ofh-button--destructive,
+a.ofh-button.ofh-button--destructive {
+  background-color: $ofh-color-background-button-default-destructive;
+  color: $ofh-color-background-button-default-inverted;
+
+  &:hover {
+    background-color: $ofh-color-background-button-hover-destructive;
+  }
+
+  &:focus {
+    background-color: $ofh-color-background-button-active-destructive;
+
+    @include ofh-focused-button;
+  }
+
+  &:active {
+    background-color: $ofh-color-background-button-active-destructive;
     outline: none;
   }
 }

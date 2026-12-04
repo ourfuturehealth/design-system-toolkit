@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Button } from './Button';
-import { createRef } from 'react';
+import { createRef, type MouseEvent } from 'react';
 
 describe('Button', () => {
   it('renders with default props', () => {
@@ -16,6 +16,7 @@ describe('Button', () => {
   describe('variants', () => {
     const variants = [
       'contained',
+      'destructive',
       'outlined',
       'ghost',
       'ghost-inverted',
@@ -153,4 +154,56 @@ describe('Button', () => {
 
     expect(link).toHaveAttribute('rel', 'external noopener noreferrer');
   });
+  it('renders no icon when omitted or empty', () => {
+    const { rerender } = render(<Button>Continue</Button>);
+    expect(screen.getByRole('button').querySelector('svg')).toBeNull();
+
+    rerender(<Button iconName="">Continue</Button>);
+    expect(screen.getByRole('button').querySelector('svg')).toBeNull();
+  });
+
+  it.each(['Search', 'ArrowCircleRightColour'])('renders %s as a decorative trailing icon', (name) => {
+    render(<Button iconName={name}>Continue</Button>);
+    const button = screen.getByRole('button', { name: 'Continue' });
+    const icon = button.querySelector('svg');
+    expect(icon).toHaveClass('ofh-icon--responsive-32');
+    expect(icon).toHaveClass(`ofh-icon--${name}`);
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+    expect(icon).toHaveAttribute('focusable', 'false');
+    expect(icon?.querySelector('g')).toBeInTheDocument();
+    expect(button.querySelector('.ofh-button__label')?.nextElementSibling).toBe(icon);
+  });
+
+  it('keeps mixed inline children together before the icon', () => {
+    render(<Button iconName="InfoOutline">Save <strong>and</strong> continue</Button>);
+    const button = screen.getByRole('button', { name: 'Save and continue' });
+    expect(button.querySelectorAll('.ofh-button__label')).toHaveLength(1);
+    expect(button.querySelector('.ofh-button__label strong')).toHaveTextContent('and');
+    expect(button.querySelector('.ofh-button__label')?.nextElementSibling).toBe(button.querySelector('svg'));
+  });
+
+  it('keeps destructive link semantics and keyboard activation with an icon', async () => {
+    const handleClick = vi.fn((event: MouseEvent<HTMLAnchorElement>) => event.preventDefault());
+    const user = userEvent.setup();
+    render(<Button href="#next" variant="destructive" iconName="Search" onClick={handleClick}>Next</Button>);
+    const link = screen.getByRole('link', { name: 'Next' });
+    expect(link).toHaveClass('ofh-button--destructive');
+    expect(link).toHaveAttribute('href', '#next');
+    expect(link.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    await user.tab();
+    expect(link).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(handleClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps a disabled native button inert with an icon', async () => {
+    const handleClick = vi.fn();
+    const user = userEvent.setup();
+    render(<Button disabled iconName="Close" variant="destructive" onClick={handleClick}>Remove</Button>);
+    const button = screen.getByRole('button', { name: 'Remove' });
+    expect(button).toBeDisabled();
+    await user.click(button);
+    expect(handleClick).not.toHaveBeenCalled();
+  });
+
 });

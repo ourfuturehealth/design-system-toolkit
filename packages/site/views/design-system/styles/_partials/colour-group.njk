@@ -5,24 +5,26 @@
       <thead class="ofh-table__head">
         <tr>
           <th class="ofh-table__header" scope="col">Token</th>
-          <th class="ofh-table__header" scope="col">Source token</th>
-          <th class="ofh-table__header" scope="col">Hex value</th>
+          <th class="ofh-table__header" scope="col">Direct source</th>
+          <th class="ofh-table__header" scope="col">Hex value and swatch</th>
         </tr>
       </thead>
       <tbody class="ofh-table__body">
         {% for item in group.items %}
           <tr class="ofh-table__row">
-            <td class="ofh-table__cell app-colour-list__token-cell">
-              <span class="app-colour-list__token">
-                <span class="app-colour-list__swatch{% if item.useBorder %} app-colour-list__swatch--border{% endif %}" style="background-color: {{ item.hex }};"></span>
-                <code>{{ item.token }}</code>
-              </span>
-            </td>
+            <td class="ofh-table__cell app-colour-list__token-cell"><code>{{ item.token }}</code></td>
             <td class="ofh-table__cell app-colour-list__source">
-              <code>{{ item.sourceToken }}</code>
+              {% for variant in item.variants %}
+                <div>{% if variant.mode %}{{ variant.mode }}: {% endif %}<code>{{ variant.sourceToken }}</code></div>
+              {% endfor %}
             </td>
             <td class="ofh-table__cell app-colour-list__hex">
-              <code>{{ item.hex }}</code>
+              {% for variant in item.variants %}
+                <div class="app-colour-list__token">
+                  <span class="app-colour-list__swatch{% if variant.useBorder %} app-colour-list__swatch--border{% endif %}" style="background-color: {{ variant.hex }};"></span>
+                  {% if variant.mode %}{{ variant.mode }}: {% endif %}<code>{{ variant.hex }}</code>
+                </div>
+              {% endfor %}
             </td>
           </tr>
         {% endfor %}

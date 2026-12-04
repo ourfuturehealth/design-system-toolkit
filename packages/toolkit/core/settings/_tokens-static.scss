@@ -50,7 +50,7 @@ $ofh-radius-circular: $ofh-size-10000; // Fully rounded
 $ofh-color-background-primary: $ofh-color-greyscale-white; // BREAKING: Was grey, now white
 $ofh-color-background-secondary: $ofh-color-greyscale-6;
 $ofh-color-background-tertiary: $ofh-color-greyscale-5;
-$ofh-color-background-brand: $ofh-color-brand-blue-royal-1;
+$ofh-color-background-brand: $ofh-color-brand-blue-navy-3-main;
 
 // Secondary background tints
 $ofh-color-background-secondary-blue: $ofh-color-backgrounds-blue;
@@ -81,17 +81,24 @@ $ofh-color-background-quote-red: $ofh-color-brand-red-5;
 // Feedback backgrounds
 $ofh-color-background-feedback-error-1: $ofh-color-feedback-error-4;
 $ofh-color-background-feedback-error-2: $ofh-color-feedback-error-2-main;
+$ofh-color-background-feedback-error-3: $ofh-color-feedback-error-1;
 $ofh-color-background-feedback-success-1: $ofh-color-feedback-success-4;
 $ofh-color-background-feedback-success-2: $ofh-color-feedback-success-2-main;
+$ofh-color-background-feedback-success-3: $ofh-color-feedback-success-1;
 $ofh-color-background-feedback-warning-1: $ofh-color-feedback-warning-4;
 $ofh-color-background-feedback-warning-2: $ofh-color-feedback-warning-2-main;
+$ofh-color-background-feedback-warning-3: $ofh-color-feedback-warning-1;
 $ofh-color-background-feedback-info-1: $ofh-color-feedback-info-4;
 $ofh-color-background-feedback-info-2: $ofh-color-feedback-info-2-main;
+$ofh-color-background-feedback-info-3: $ofh-color-feedback-info-1;
 
 // Button backgrounds
 $ofh-color-background-button-default: $ofh-color-feedback-interactive-3-main; // BREAKING: Now blue
 $ofh-color-background-button-hover: $ofh-color-feedback-interactive-2;
 $ofh-color-background-button-active: $ofh-color-feedback-interactive-2;
+$ofh-color-background-button-default-destructive: $ofh-color-background-feedback-error-2;
+$ofh-color-background-button-hover-destructive: $ofh-color-background-feedback-error-3;
+$ofh-color-background-button-active-destructive: $ofh-color-background-feedback-error-3;
 $ofh-color-background-button-default-inverted: $ofh-color-greyscale-white;
 $ofh-color-background-button-hover-inverted: $ofh-color-greyscale-6;
 $ofh-color-background-button-active-inverted: $ofh-color-greyscale-5;
@@ -156,7 +163,11 @@ $ofh-color-foreground-breadcrumb-active: $ofh-color-feedback-interactive-2;
 
 // Primary border colors
 $ofh-color-border-primary: $ofh-color-greyscale-5;
+
+// Legacy compatibility alias; Header still uses this black border.
 $ofh-color-border-primary-inverted: $ofh-color-greyscale-black;
+$ofh-color-border-white: $ofh-color-greyscale-white;
+$ofh-color-border-black: $ofh-color-greyscale-black;
 $ofh-color-border-secondary: $ofh-color-greyscale-4;
 $ofh-color-border-brand: $ofh-color-brand-blue-navy-3-main;
 
@@ -183,3 +194,14 @@ $ofh-color-border-card-hover: $ofh-color-greyscale-4;
 // Input border colors
 $ofh-color-border-input-default: $ofh-color-greyscale-2;
 $ofh-color-border-input-active: $ofh-color-greyscale-1;
+
+// Data visualisation colours
+// ==========================================================================
+$ofh-color-data-visualisation-blue-navy-1: $ofh-color-brand-blue-navy-2;
+$ofh-color-data-visualisation-blue-navy-2: $ofh-color-brand-blue-navy-6;
+$ofh-color-data-visualisation-blue-royal-1: $ofh-color-brand-blue-royal-3-main;
+$ofh-color-data-visualisation-blue-royal-2: $ofh-color-brand-blue-royal-2;
+$ofh-color-data-visualisation-green-teal-1: $ofh-color-brand-green-teal-3-main;
+$ofh-color-data-visualisation-green-teal-2: $ofh-color-brand-green-teal-6;
+$ofh-color-data-visualisation-yellow-1: $ofh-color-brand-yellow-3-main;
+$ofh-color-data-visualisation-yellow-2: $ofh-color-brand-yellow-6;

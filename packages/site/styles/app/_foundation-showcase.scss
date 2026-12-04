@@ -107,8 +107,12 @@
   height: $ofh-size-24;
 }
 
-.app-foundation-showcase__colour-group + .app-foundation-showcase__colour-group {
-  margin-top: $ofh-size-48;
+.app-foundation-showcase__colour-group {
+  margin-bottom: $ofh-size-48;
+
+  .app-foundation-showcase__table-wrap {
+    margin-bottom: 0;
+  }
 }
 
 .app-foundation-showcase__cards {

@@ -2,7 +2,7 @@
 {% set pageDescription = "Our colours, and how to apply them." %}
 {% set pageSection = "Design system" %}
 {% set subSection = "Foundation styles" %}
-{% set dateUpdated = "March 2026" %}
+{% set dateUpdated = "December 2026" %}
 {% set backlog_issue_id = "2" %}
 {% set hideContact = "true" %}
 
@@ -32,6 +32,7 @@
         <li class="app-side-nav__item"><a class="app-side-nav__link" href="#using-colour">Using colour</a></li>
         <li class="app-side-nav__item"><a class="app-side-nav__link" href="#main-colours">Main colours</a></li>
         <li class="app-side-nav__item"><a class="app-side-nav__link" href="#core-colours">Core colours</a></li>
+        <li class="app-side-nav__item"><a class="app-side-nav__link" href="#legacy-colours">Legacy aliases</a></li>
         <li class="app-side-nav__item"><a class="app-side-nav__link" href="#accessibility">Accessibility</a></li>
       </ul>
     </li>
@@ -67,7 +68,7 @@
   <h2 id="main-colours">Main colours</h2>
 
   <p>Use the semantic Sass variables rather than hardcoded hexadecimal values. For example, use <code>$ofh-color-foreground-primary</code> rather than <code>#1B1B1B</code>.</p>
-  <p>Only use semantic variables in the context they are designed for. The source token column shows which core palette token the semantic alias resolves to today, but you should still use the semantic name in your product code.</p>
+  <p>Only use semantic variables in the context they are designed for. The direct source column shows the Sass alias, which may point to another semantic token. Core palette rows show the literal hex. Use the semantic name in your product code.</p>
 
   {% for group in foundationStyles.colour.semanticGroups %}
     {% include "design-system/styles/_partials/colour-group.njk" %}
@@ -78,6 +79,12 @@
   <p>If you are styling a product UI state like an error, link, focus ring, or button, prefer the semantic token instead of the palette token that happens to resolve to the same hex value.</p>
 
   {% for group in foundationStyles.colour.paletteGroups %}
+    {% include "design-system/styles/_partials/colour-group.njk" %}
+  {% endfor %}
+
+  <h2 id="legacy-colours">Legacy aliases</h2>
+  <p><code>$ofh-color-border-primary-inverted</code> remains available for existing Header styling. It resolves to black. For new work, choose the semantic border token that fits the context.</p>
+  {% for group in foundationStyles.colour.legacyGroups %}
     {% include "design-system/styles/_partials/colour-group.njk" %}
   {% endfor %}
 

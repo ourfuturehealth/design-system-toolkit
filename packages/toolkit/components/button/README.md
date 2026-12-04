@@ -37,6 +37,39 @@ Or can be used with a link element.
 
 ---
 
+### Destructive button
+
+Use `ofh-button--destructive` for a destructive action. The class changes presentation; keep the native `type` appropriate to the form action.
+
+```njk
+{% from 'components/button/macro.njk' import button %}
+
+{{ button({
+  "text": "Remove item",
+  "classes": "ofh-button--destructive",
+  "type": "button"
+}) }}
+```
+
+---
+
+### Button with a trailing icon
+
+Pass `iconName` for a decorative icon after the visible label on a button or link. It accepts any toolkit icon name, for example `ArrowRight` or `InfoOutline`.
+
+```njk
+{% from 'components/button/macro.njk' import button %}
+
+{{ button({
+  "text": "Continue",
+  "iconName": "ArrowRight"
+}) }}
+```
+
+Buttons and links keep their label as the accessible name. The `input` element remains icon-free; use a `button` element if you need an icon.
+
+---
+
 ### Button as a link
 
 [Preview the button as a link component](https://ourfuturehealth.github.io/design-system-toolkit/components/button/link.html)
@@ -112,6 +145,7 @@ The button Nunjucks macro takes the following arguments:
 | **value**           | string   | Yes       | Value for `button` elements. This has no effect on anchors or `input` elements. |
 | **disabled**        | boolean  | No        | Whether the button should be disabled. For button and input elements, `disabled` and `aria-disabled` attributes will be set automatically. |
 | **href**            | string   | No        | Navigation destination. When this is set, the macro will render an anchor unless you explicitly override `element`. |
+| **iconName**        | string   | No        | Optional trailing decorative icon from the toolkit icon set for buttons and links. Ignored for inputs. |
 | **classes**         | string   | No        | Optional additional classes to add to the root element. Separate each class with a space. |
 | **attributes**      | object   | No        | Any extra HTML attributes (for example `data-*` or `aria-*` attributes) to add to the root element. |
 
