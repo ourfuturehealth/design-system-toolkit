@@ -10,6 +10,14 @@ React `0.25.0` was an unreleased manifest version merged in PR #279. It has no
 published tag or release; ProgressIndicator shipped in the defective `0.26.0`
 release recorded below.
 
+### 2026-12-18
+
+#### @ourfuturehealth/react-components 0.30.1 (`react-v0.30.1`)
+
+##### Changes
+
+- Bump the vite dev dependency to 7.3.8, patching a critical dev-server arbitrary code execution vulnerability (GHSA-p4f5-76q4-ffq7 / CVE-2026-140097).
+
 ### 2026-12-04
 
 #### @ourfuturehealth/toolkit 4.30.0 (`toolkit-v4.30.0`)
