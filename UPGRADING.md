@@ -14,6 +14,7 @@ when updating dependencies, even when no migration is required.
 
 | Version | Date | Breaking Changes | Consumer action | Migration Complexity |
 | ------- | ---- | ---------------- | --------------- | -------------------- |
+| [React v0.30.1](#release-react-v0-30-1) | 2026-12-23 | No breaking changes | No consumer action required | No migration required. |
 | [v4.30.0](#release-toolkit-v4-30-0) | 2026-12-04 | See migration notes | Action required | Follow migration steps. |
 | [React v0.30.0](#release-react-v0-30-0) | 2026-12-04 | See migration notes | Action required | Follow migration steps. |
 | [v4.29.1](#release-toolkit-v4-29-1) | 2026-11-27 | No breaking changes | No consumer action required | No migration required. |
@@ -61,6 +62,14 @@ when updating dependencies, even when no migration is required.
 | [v4.3.0 / React v0.2.0](#upgrading-to-v430--react-v020) | March 2026 | Button variant naming | Action required | 🟡 Medium - find/replace required |
 | [v4.1.0](#upgrading-to-v410) | February 2026 | Spacing scale indices | Action required | 🟡 Medium - index updates required |
 | [v4.0.0](#upgrading-to-v400-monorepo-restructure) | 2025 | Monorepo restructure | Action required | 🔴 High - installation and paths change |
+
+<a id="release-react-v0-30-1"></a>
+## Upgrading to react-v0.30.1
+
+No consumer action required.
+
+No migration required. This only updates a build/dev dependency; no published runtime code changes.
+
 
 <a id="release-toolkit-v4-30-0"></a>
 ## Upgrading to toolkit-v4.30.0
