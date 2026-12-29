@@ -46,7 +46,8 @@
       "browserslist@4.28.2": "4.28.8",
       "source-map-js": "1.2.2",
       "parse5@7.3.0": "8.1.1",
-      "parse5@8.0.1": "8.1.1"
+      "parse5@8.0.1": "8.1.1",
+      "posthtml-parser@0.11.0": "1.0.0"
     }
   },
   "scripts": {
